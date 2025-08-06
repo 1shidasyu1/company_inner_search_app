@@ -25,7 +25,18 @@ import constants as ct
 # 設定関連
 ############################################################
 # 「.env」ファイルで定義した環境変数の読み込み
+
+#【問題2】マジックナンバーを適切なファイルで変数化して使うようにコードを修正(もしかしたらconfig.tomlを参照？)
 load_dotenv()
+
+# チャンク分割関連の設定値を.envから取得（無い場合はデフォルト値を使う）
+try:
+    CHUNK_SIZE = int(os.getenv("CHUNK_SIZE", 500))        # デフォルト: 500
+    CHUNK_OVERLAP = int(os.getenv("CHUNK_OVERLAP", 50))   # デフォルト: 50
+except (ValueError, TypeError):
+    raise ValueError("CHUNK_SIZEやCHUNK_OVERLAPが.envに正しく設定されていません。")
+
+CHUNK_SEPARATOR = "\n"   # 必要に応じて.envで管理してもOK
 
 
 ############################################################
@@ -122,14 +133,6 @@ def initialize_retriever():
     embeddings = OpenAIEmbeddings()
     
     # チャンク分割用のオブジェクトを作成
-    from dotenv import load_dotenv
-    import os#【問題2】マジックナンバーを適切なファイルで変数化して使うようにコードを修正(もしかしたらconfig.tomlを参照？)
-    # .envを読み込む
-    load_dotenv()
-
-    # 変数として取得（int型変換も忘れずに）
-    CHUNK_SIZE = int(os.getenv("CHUNK_SIZE"))  # デフォルト値も設定だが無し。
-    CHUNK_OVERLAP = int(os.getenv("CHUNK_OVERLAP"))  # デフォルト値も設定だが無し。
 
     text_splitter = CharacterTextSplitter(
         chunk_size=CHUNK_SIZE,

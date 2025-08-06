@@ -157,4 +157,11 @@ if chat_message:
     st.session_state.messages.append({"role": "assistant", "content": content})
 
 
+streamlit run app.py
 
+    # ==========================================
+    # 8. デバッグ用：セッションステートの表示（任意）
+    # ==========================================
+    if ct.DEBUG_MODE:
+        st.sidebar.header("Session State (Debug)")
+        st.sidebar.write(st.session_state)
